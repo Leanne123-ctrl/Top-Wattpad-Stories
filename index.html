@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wattpad Recommendations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: #fdf6f0; color: #333; line-height: 1.6; }
+
+        /* Header */
+        header {
+            background: #ff6f91;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 10px; }
+        nav ul { list-style: none; }
+        nav ul li { display: inline-block; margin: 0 15px; }
+        nav ul li a {
+            color: white; text-decoration: none; font-weight: bold; cursor: pointer;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover { color: #ffe066; }
+
+        /* Main Sections */
+        main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        section { margin-bottom: 40px; display: none; } /* hidden by default */
+        section.active { display: block; } /* show active section */
+
+        section h2 {
+            color: #ff6f91;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff6f91;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Story Cards */
+        .story-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .story-card h3 { color: #ff3c78; margin-bottom: 8px; }
+        .story-card p { color: #555; }
+        .story-card:hover { transform: translateY(-5px); box-shadow: 0 8px 12px rgba(0,0,0,0.2); }
+
+        /* Footer */
+        footer { text-align: center; padding: 15px; background: #ff6f91; color: white; margin-top: 50px; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Top Wattpad Stories You Should Read</h1>
+        <nav>
+            <ul>
+                <li><a onclick="showSection('fiction')">Fiction</a></li>
+                <li><a onclick="showSection('romance')">Romance</a></li>
+                <li><a onclick="showSection('mystery')">Mystery</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Fiction -->
+        <section id="fiction">
+            <h2>Fiction</h2>
+            <div class="story-card">
+                <h3>I Love You Since 1892</h3>
+                <p>Fiction story of timeless love.</p>
+            </div>
+            <div class="story-card">
+                <h3>SALAMINISM</h3>
+                <p>A unique fictional tale.</p>
+            </div>
+            <div class="story-card">
+                <h3>CLASS PRESIDENT</h3>
+                <p>A fun and engaging school fiction story.</p>
+            </div>
+        </section>
+
+        <!-- Romance -->
+        <section id="romance">
+            <h2>Romance</h2>
+            <div class="story-card">
+                <h3>Dosage of Serotonin</h3>
+                <p>A heartwarming romance.</p>
+            </div>
+            <div class="story-card">
+                <h3>OUR ASYMPTOMATIC LOVE STORY</h3>
+                <p>Modern love story with twists.</p>
+            </div>
+            <div class="story-card">
+                <h3>CHASING THE SUN</h3>
+                <p>A romantic adventure story.</p>
+            </div>
+        </section>
+
+        <!-- Mystery -->
+        <section id="mystery">
+            <h2>Mystery</h2>
+            <div class="story-card">
+                <h3>Hell University</h3>
+                <p>A mysterious and thrilling story.</p>
+            </div>
+            <div class="story-card">
+                <h3>IN THE MIDST OF THE CROWD</h3>
+                <p>Mystery story full of suspense.</p>
+            </div>
+            <div class="story-card">
+                <h3>CASA INFERNO</h3>
+                <p>A thrilling mystery story.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wattpad Recommendations</p>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            const sections = document.querySelectorAll('main section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Show Fiction by default
+        showSection('fiction');
+    </script>
+
+</body>
+</html>
